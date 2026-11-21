@@ -18,7 +18,7 @@ jobs:
       security-events: write # upload the SARIF report to code scanning
       pull-requests: write # comment the report on pull requests
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The demo code is vulnerable on purpose, so this job fails. The findings are
       # shown in the job summary, in a pull request comment and under Security > Code scanning.
       - uses: lafke/lafke@v0.1.0
