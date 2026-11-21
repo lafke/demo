@@ -1,0 +1,28 @@
+name: Lafke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    name: Security report
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload the SARIF report to code scanning
+      pull-requests: write # comment the report on pull requests
+    steps:
+      - uses: actions/checkout@v4
+      # The demo code is vulnerable on purpose, so this job fails. The findings are
+      # shown in the job summary, in a pull request comment and under Security > Code scanning.
+      - uses: lafke/lafke@v0.1.0
+        with:
+          command: security
+          report-format: markdown
+          sarif: "true"
