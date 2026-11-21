@@ -25,7 +25,8 @@ checks. Open the latest run of the **Lafke** workflow to see:
 - a **comment** with the same report on pull requests,
 - the findings under **Security > Code scanning**, from the SARIF upload.
 
-The job fails on purpose: Lafke exits with 1 when it finds something.
+Lafke exits with 1 when it finds something, which is the expected result here, so the
+workflow sets `continue-on-error` on that step and the job passes.
 
 ## Run it locally
 

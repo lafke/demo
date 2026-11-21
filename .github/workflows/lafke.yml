@@ -19,9 +19,11 @@ jobs:
       pull-requests: write # comment the report on pull requests
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # The demo code is vulnerable on purpose, so this job fails. The findings are
-      # shown in the job summary, in a pull request comment and under Security > Code scanning.
+      # The demo code is vulnerable on purpose, so Lafke exits with 1. That is the expected
+      # result, so the step is allowed to fail and the job passes. The findings are shown in
+      # the job summary, in a pull request comment and under Security > Code scanning.
       - uses: lafke/lafke@v0.1.0
+        continue-on-error: true
         with:
           command: security
           report-format: markdown
